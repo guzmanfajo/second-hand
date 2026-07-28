@@ -58,13 +58,14 @@ function Product() {
     const relatedProducts = [
         ...sameCategoryProducts,
         ...otherProducts,
-    ].slice(0, 3);
+    ].slice(0, 4);
 
     return (
             <main className="bg-(--surface)">
                 <Container
                     className="
                         grid
+                        items-start
                         grid-cols-1
                         gap-12
                         py-16
@@ -74,28 +75,43 @@ function Product() {
                         xl:py-20
                     "
                 >
-
-                    <div className="
-                            mx-auto
-                            w-full
-                            max-w-md
-                            transition-all
-                            duration-300
-                            hover:-translate-y-2
-                            lg:max-w-xl
+                    <div
+                        className="
+                            rounded-2xl
+                            border
+                            border-(--border)
+                            bg-(--surface)
+                            p-5
+                            shadow-sm
                         "
-                    >                   
-                        <div className="aspect-4/5 overflow-hidden rounded border border-(--border)">
-                            <img
-                                src={image}
-                                alt={name}
-                                className="h-full w-full object-cover"
-                            />
+                    >
+
+                        <div className="
+                                mx-auto
+                                w-full
+                                max-w-md
+                                lg:max-w-xl
+                            "
+                        >          
+                            <div className=" overflow-hidden rounded">
+                                <img
+                                    src={image}
+                                    alt={name}
+                                    className="
+                                        block
+                                        w-full
+                                        rounded-xl
+                                        object-cover
+                                        transition-transform
+                                        duration-700
+                                        hover:scale-102
+                                    "
+                                />
+                            </div>
                         </div>
                     </div>
 
                     <div className="flex flex-col justify-center text-center lg:text-left">
-
                         <p className="mb-4 text-sm uppercase tracking-[0.3em] text-(--text-secondary)">
                             {category}
                         </p>
@@ -116,6 +132,8 @@ function Product() {
                             ${price.toFixed(2)}
                         </p>
 
+                        <div className="my-4 h-px w-24 bg-(--border)"></div>
+
                         <div className="mb-8 flex items-center justify-center gap-3 lg:justify-start">
                             <span className="h-2 w-2 rounded-full bg-green-600"></span>
                             <p className="text-sm uppercase tracking-widest">
@@ -130,12 +148,33 @@ function Product() {
                         <hr className="mb-8 border-(--border)" />
 
                         <div className="mb-8">
-                            <p className="mb-2 text-sm uppercase tracking-widest text-(--text-secondary)">
+                            <p
+                                className="
+                                    mb-4
+                                    text-xs
+                                    uppercase
+                                    tracking-[0.3em]
+                                    text-(--text-secondary)
+                                "
+                            >
                                 Size
                             </p>
-                            <p className="text-xl">
-                                {size}
-                            </p>
+
+                            <div
+                                className="
+                                    inline-flex
+                                    h-12
+                                    w-12
+                                    items-center
+                                    justify-center
+                                    rounded-lg
+                                    border
+                                    border-(--text-primary)
+                                    font-medium
+                                "
+                            >
+                                {product.size}
+                            </div>
                         </div>
 
                         <hr className="mb-8 border-(--border)" />
@@ -153,18 +192,43 @@ function Product() {
 
                 </Container>
 
-                <section className="mt-20 border-t border-(--border) lg:mt-28 xl:mt-32">
+                <section className="mt-14 border-t border-(--border) lg:mt-20 xl:mt-24">
                      <Container className="py-16 lg:py-20">
-                        <div className="mb-10 flex flex-col items-center lg:mb-12">
+                        <div className="mb-14 flex flex-col items-center lg:mb-12">
+                            <p
+                                className="
+                                    mb-3
+                                    text-sm
+                                    uppercase
+                                    tracking-[0.35em]
+                                    text-(--text-secondary)
+                                "
+                            >
+                                Recommended
+                            </p>
+                            
                             <h2 className="mb-4 text-3xl md:text-4xl xl:text-5xl">
                                 You May Also Like
                             </h2>
 
-                            <div className="h-px w-24 bg-(--text-primary)"></div>
+                            <div className="mt-2 h-px w-20 bg-(--text-primary)/70"></div>
+
+                            <p
+                                className="
+                                    mt-6
+                                    max-w-xl
+                                    text-center
+                                    leading-7
+                                    text-(--text-secondary)
+                                "
+                            >
+                                Discover more carefully selected vintage pieces
+                                that pair perfectly with this item.
+                            </p>
                         </div>
                         
-                        <div className="mx-auto max-w-7xl">
-                            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+                        <div className="mx-auto max-w-8xl">
+                            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8">
 
                                 {relatedProducts.map((relatedProduct) => (
                                     <ProductCard

@@ -24,20 +24,53 @@ function About() {
                         and conscious consumption.
                     </p>
 
-                    <div className="grid grid-cols-1 gap-12 sm:grid-cols-3"> 
+                    <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
                         {stats.map((stat) => (
                             <div 
                                 key={stat.id}
-                                className="flex flex-col items-center"
+                                className="
+                                    group
+                                    flex
+                                    h-full
+                                    flex-col
+                                    items-center
+                                    rounded-xl
+                                    border
+                                    border-(--border)
+                                    bg-(--surface)
+                                    px-8
+                                    py-10
+                                    shadow-sm
+                                    transition-all
+                                    duration-500
+                                    hover:-translate-y-1
+                                    hover:shadow-md
+                                "
                             >
 
-                                <h3 className="mb-3 text-5xl md:text-6xl">
+                                <h3 className="
+                                        mb-3 
+                                        text-5xl 
+                                        transition-colors
+                                        duration-300
+                                        group-hover:text-stone-700
+                                        md:text-6xl 
+                                    "
+                                >
                                     {stat.value}
                                 </h3>
 
-                                <div className="mx-auto mb-5 h-px w-16 bg-(--border)"></div>
+                                <div className="mb-6 h-px w-12 bg-(--text-primary)/20"></div>
 
-                                <p className="text-sm uppercase tracking-[0.35em] text-(--text-secondary)">
+                                <p className="
+                                        text-center
+                                        text-xs
+                                        uppercase
+                                        tracking-[0.28em]
+                                        leading-6
+                                        text-(--text-secondary)
+                                    "
+                                >
                                     {stat.label}
                                 </p>
                             </div>

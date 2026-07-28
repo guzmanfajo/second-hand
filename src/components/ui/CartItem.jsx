@@ -33,6 +33,9 @@ function CartItem({ item }) {
                     sm:mx-0
                     sm:h-36
                     sm:w-28
+                    transition-transform
+                    duration-500
+                    hover:scale-103
                 "
             />
 
@@ -71,7 +74,21 @@ function CartItem({ item }) {
                         <div className="flex items-center justify-center gap-3 sm:justify-start">
                             <button 
                                 onClick={() => updateQuantity(item.id, -1)}
-                                className="flex h-10 w-10 items-center justify-center rounded-lg border border-(--border) transition hover:bg-stone-100"
+                                className="
+                                    flex
+                                    h-10
+                                    w-10
+                                    items-center
+                                    justify-center
+                                    rounded-lg
+                                    cursor-pointer
+                                    border
+                                    border-(--border)
+                                    transition-all
+                                    duration-200
+                                    hover:scale-105
+                                    hover:bg-stone-100
+                                "
                             >
                                 -
                             </button>
@@ -82,7 +99,21 @@ function CartItem({ item }) {
                             
                             <button 
                                 onClick={() => updateQuantity(item.id, 1)}
-                                className="flex h-10 w-10 items-center justify-center rounded-lg border border-(--border) transition hover:bg-stone-100"
+                                className="
+                                    flex
+                                    h-10
+                                    w-10
+                                    items-center
+                                    justify-center
+                                    rounded-lg
+                                    cursor-pointer
+                                    border
+                                    border-(--border)
+                                    transition-all
+                                    duration-200
+                                    hover:scale-105
+                                    hover:bg-stone-100
+                                "
                             >
                                 +
                             </button>
@@ -103,6 +134,7 @@ function CartItem({ item }) {
                         <button
                             onClick={() => removeFromCart(item.id)}
                             className="
+                                cursor-pointer
                                 mt-5
                                 flex
                                 items-center
@@ -116,6 +148,7 @@ function CartItem({ item }) {
                                 text-(--text-secondary)
                                 transition-all
                                 duration-200
+                                hover:scale-105
                                 hover:bg-stone-100
                                 hover:text-(--text-primary)
                                 sm:justify-start

@@ -28,6 +28,10 @@ function Hero() {
                             w-full
                             rounded
                             object-cover
+                            shadow-sm
+                            transition-transform
+                            duration-700
+                            hover:scale-101
                             md:h-137.5
                             xl:h-175
                         "
@@ -40,8 +44,10 @@ function Hero() {
                         Vintage Collection
                     </p>
 
+                    <div className="mx-auto mb-8 h-px w-20 bg-(--text-primary) lg:mx-0"></div>
+
                     <h2 className="
-                            mb-6
+                            mb-7
                             text-4xl
                             leading-tight
                             md:text-5xl
@@ -55,8 +61,8 @@ function Hero() {
                     </h2>
 
                     <p className="
-                            mb-8
-                            max-w-xl
+                            mb-10
+                            max-w-lg
                             text-base
                             leading-7
                             text-(--text-secondary)

@@ -22,7 +22,7 @@ function Navbar() {
     }, 0);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-(--border) bg-(--surface)/90 backdrop-blur">
+        <header className="sticky top-0 z-50 border-b border-(--border) bg-(--surface)/90 backdrop-blur-md shadow-sm">
             <nav>
                 <Container className="flex items-center justify-between py-5 lg:py-8">
                     <h1>
@@ -51,7 +51,14 @@ function Navbar() {
                                 <li key={link.section}>
                                     <NavigationLink
                                         section={link.section}
-                                        className="text-sm uppercase tracking-widest transition-opacity duration-300 hover:opacity-70"
+                                        className="
+                                            text-sm 
+                                            uppercase 
+                                            tracking-widest 
+                                            transition-opacity 
+                                            duration-300 
+                                            hover:opacity-70
+                                        "
                                     >
                                         {link.label}
                                     </NavigationLink>
@@ -63,7 +70,7 @@ function Navbar() {
                         <Link
                             to="/cart"
                             aria-label="Shopping cart"
-                            className="relative transition-transform duration-200 hover:scale-105"
+                            className="relative transition-all duration-300 hover:-translate-y-0.5 hover:scale-105"
                         >
                             <ShoppingBag
                                 size={22}
@@ -72,7 +79,26 @@ function Navbar() {
                             />
 
                             {totalItems > 0 && (
-                                <span className="absolute -top-2 -right-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-(--text-primary) px-1 text-xs font-medium text-white">
+                                <span 
+                                    className="
+                                        absolute 
+                                        -top-2 
+                                        -right-3 
+                                        flex h-5 
+                                        min-w-5 
+                                        items-center 
+                                        justify-center 
+                                        rounded-full 
+                                        bg-(--text-primary) 
+                                        px-1 
+                                        text-xs 
+                                        font-medium 
+                                        text-white 
+                                        transition-all 
+                                        duration 300 
+                                        animate-pulse
+                                    "
+                                >
                                     {totalItems > 99 ? "99+" : totalItems}
                                 </span>
                             )}
@@ -94,7 +120,15 @@ function Navbar() {
             </nav>
 
             {isOpen && (
-                <div className="border-t border-(--border) bg-(--surface) lg:hidden">
+                <div className="
+                        border-t
+                        border-(--border)
+                        bg-(--surface)
+                        shadow-sm
+                        animate-[slideDown_.25s_ease-out]
+                        lg:hidden
+                    "
+                >
                     <ul className="flex flex-col py-4">
 
                         {navigationLinks.map((link) => (

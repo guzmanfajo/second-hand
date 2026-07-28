@@ -22,12 +22,14 @@ function ProductCard({ product }) {
                         border-(--border)
                         bg-(--surface)
                         p-4
+                        shadow-sm
                         transition-all
-                        duration-300
+                        duration-500
                         hover:-translate-y-2
                         hover:border-(--accent)
+                        hover:shadow-lg
                         lg:p-5
-                        "
+                    "
             > 
                 <img
                     src={image}
@@ -39,11 +41,11 @@ function ProductCard({ product }) {
                         object-cover
                         transition-transform
                         duration-500
-                        group-hover:scale-105
+                        group-hover:scale-103
                     "
                 />
 
-                <div className="flex flex-1 flex-col pt-6">
+                <div className="flex flex-1 flex-col pt-7">
                     <div>
                         <h3 className="min-h-14 text-2xl md:min-h-16 md:text-3xl">{name}</h3>
 
@@ -52,7 +54,19 @@ function ProductCard({ product }) {
                         </p>
                     </div>
 
-                    <p className="mt-auto pt-4 text-lg font-medium tracking-wide md:pt-6 md:text-xl">
+                    <p className="
+                            mt-auto
+                            pt-4
+                            text-lg
+                            font-medium
+                            tracking-wide
+                            transition-colors
+                            duration-300
+                            group-hover:text-stone-700
+                            md:pt-6
+                            md:text-xl
+                        "
+                    >
                         ${price.toFixed(2)}
                     </p>
                 </div>

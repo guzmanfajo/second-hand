@@ -39,7 +39,7 @@ function Footer() {
                             <li key={link.section}>
                                 <NavigationLink
                                     section={link.section}
-                                    className="text-sm uppercase tracking-widest transition-opacity duration-300 hover:opacity-70"
+                                    className="text-sm uppercase tracking-widest transition-all duration-300 hover:text-stone-300"
                                 >
                                     {link.label}
                                 </NavigationLink>
@@ -48,7 +48,7 @@ function Footer() {
                     </ul>
 
                     <p className="text-center text-sm text-gray-300">
-                        © 2026 Second Hand
+                        © 2026 Second Hand. Crafted with React & Tailwind CSS.
                     </p>
 
                 </div>

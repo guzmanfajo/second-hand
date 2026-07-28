@@ -6,7 +6,7 @@ function Button({
     onClick,
 }) {
     const baseClasses =
-        "inline-block border border-(--text-primary) px-8 py-4 uppercase tracking-widest transition-colors duration-300 hover:bg-(--text-primary) hover:text-white";
+        "inline-block cursor-pointer border border-(--text-primary) px-9 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:bg-(--text-primary) hover:text-white";
 
         if (href) {
             return (

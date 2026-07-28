@@ -17,37 +17,54 @@ function Newsletter() {
                         Stay Updated
                     </h2>
 
-                    <p className="mb-8 leading-7 text-(--text-secondary) md:leading-8 lg:mb-12">
+                    <p className="mb-10 leading-7 text-(--text-secondary) md:leading-8 lg:mb-12">
                         Be the first to discover new arrivals, curated collections
                         and exclusive vintage finds.
                     </p>
 
-                    <form className="mx-auto flex max-w-2xl flex-col gap-4 sm:flex-row">
+                    <div
+                        className="
+                            mx-auto
+                            mt-12
+                            max-w-3xl
+                            rounded-2xl
+                            border
+                            border-(--border)
+                            bg-(--surface)
+                            p-6
+                            shadow-sm
+                        "
+                    >
+                        <form className="flex flex-col gap-4 sm:flex-row">
 
-                        <input
-                            type="email"
-                            placeholder="Enter your email"
-                            className="
-                                flex-1
-                                border
-                                border-(--border)
-                                bg-(--surface)
-                                px-6
-                                py-4
-                                outline-none
-                                transition-colors
-                                focus:border-(--text-primary)
-                            "
-                        />
+                            <input
+                                type="email"
+                                placeholder="Enter your email"
+                                className="
+                                    flex-1
+                                    rounded-lg
+                                    border
+                                    border-(--border)
+                                    bg-(--surface)
+                                    px-6
+                                    py-4
+                                    outline-none
+                                    transition-all
+                                    duration-300
+                                    focus:border-(--text-primary)
+                                    focus:shadow-sm
+                                "
+                            />
 
-                        <Button
-                            type="submit"
-                            className="w-full sm:w-auto"
-                        >
-                            Subscribe
-                        </Button>
+                            <Button
+                                type="submit"
+                                className="w-full sm:w-auto"
+                            >
+                                Subscribe
+                            </Button>
 
-                    </form>
+                        </form>
+                    </div>
 
                 </div>
 

@@ -1,7 +1,7 @@
 export const stats = [
     {
         id: 1,
-        value: "10+",
+        value: "12+",
         label: "Curated Pieces",
     },
     {

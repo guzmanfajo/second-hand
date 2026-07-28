@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ShoppingBag } from "lucide-react";
 import { useCart } from "../hooks/useCart";
 import Container from "../components/ui/Container";
 import CartItem from "../components/ui/CartItem";
@@ -18,6 +19,8 @@ function Cart() {
                         <p className="mt-2 text-(--text-secondary)">
                             {cart.length} {cart.length === 1 ? "item" : "items"} in your cart
                         </p>
+
+                        <div className="mt-5 h-px w-24 bg-(--text-primary)"></div>
                     </div>
                 </div>
 
@@ -31,7 +34,14 @@ function Cart() {
                                 />
                             ))
                         ) : (
+                            
                             <div className="rounded-2xl border border-(--border) bg-(--surface) py-20 text-center">
+                                <ShoppingBag
+                                    size={54}
+                                    strokeWidth={1.2}
+                                    className="mx-auto mb-6 text-(--text-secondary)"
+                                />
+
                                 <h2 className="text-2xl font-semibold text-(--text-primary)">
                                     Your cart is empty
                                 </h2>
@@ -58,7 +68,10 @@ function Cart() {
                             border-(--border)
                             bg-(--surface)
                             p-6
-                            shadow-sm
+                            shadow-md
+                            transition-shadow
+                            duration-300
+                            hover:shadow-lg
                             lg:sticky
                             lg:top-28
                         "
@@ -103,14 +116,43 @@ function Cart() {
                         </div>
 
                         <button
-                            className="mt-8 w-full rounded-xl bg-(--text-primary) py-3 font-medium text-(--background) transition-opacity hover:opacity-90"
+                            className="
+                                cursor-pointer
+                                mt-8 
+                                w-full 
+                                rounded-xl 
+                                bg-(--text-primary) 
+                                py-3 
+                                font-medium 
+                                text-(--background)
+                                shadow-sm 
+                                transition-all
+                                duration-300
+                                hover:-translate-y-0.5
+                                hover:shadow-md
+                                hover:opacity-100
+                            "
                         >
                             Checkout
                         </button>
 
                         <Link
                             to="/#shop"
-                            className="mt-4 flex justify-center rounded-xl border border-(--border) py-3 font-medium text-(--text-primary) transition-colors hover:bg-stone-100"
+                            className="
+                                mt-4
+                                flex 
+                                justify-center 
+                                rounded-xl 
+                                border 
+                                border-(--border) 
+                                py-3 
+                                font-medium 
+                                text-(--text-primary) 
+                                transition-all
+                                duration-300
+                                hover:-translate-y-0.5
+                                hover:shadow-sm 
+                                "
                         >
                             Continue Shopping
                         </Link>
