@@ -132,7 +132,7 @@ function Product() {
                             ${price.toFixed(2)}
                         </p>
 
-                        <div className="my-4 h-px w-24 bg-(--border)"></div>
+                        <div className="mx-auto my-4 h-px w-24 bg-(--border) lg:mx-0"></div>
 
                         <div className="mb-8 flex items-center justify-center gap-3 lg:justify-start">
                             <span className="h-2 w-2 rounded-full bg-green-600"></span>
