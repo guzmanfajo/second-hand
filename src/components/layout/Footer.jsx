@@ -48,7 +48,7 @@ function Footer() {
                     </ul>
 
                     <p className="text-center text-sm text-gray-300">
-                        © 2026 Second Hand. Crafted with React & Tailwind CSS.
+                        © 2026 Guzmán Fajo. All rights reserved.
                     </p>
 
                 </div>
