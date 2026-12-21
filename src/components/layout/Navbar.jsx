@@ -1,7 +1,9 @@
+
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ShoppingBag, Menu, X } from "lucide-react";
 import { useCart } from "../../hooks/useCart";
+import { useCurrency } from "../../context/CurrencyContext";
 import Container from "../ui/Container";
 import NavigationLink from "../ui/NavigationLink";
 
@@ -14,6 +16,8 @@ const navigationLinks = [
 
 function Navbar() {
     const { cart } = useCart();
+
+    const { currency, setCurrency, isLoading } = useCurrency();
 
     const [isOpen, setIsOpen] = useState(false);
 
@@ -44,7 +48,7 @@ function Navbar() {
                     </h1>
 
                     <div className="flex items-center gap-4 lg:gap-8">
-                        
+
                         <ul className="hidden items-center gap-12 lg:flex">
 
                             {navigationLinks.map((link) => (
@@ -52,20 +56,47 @@ function Navbar() {
                                     <NavigationLink
                                         section={link.section}
                                         className="
-                                            text-sm 
-                                            uppercase 
-                                            tracking-widest 
-                                            transition-opacity 
-                                            duration-300 
+                                            text-sm
+                                            uppercase
+                                            tracking-widest
+                                            transition-opacity
+                                            duration-300
                                             hover:opacity-70
                                         "
                                     >
                                         {link.label}
                                     </NavigationLink>
                                 </li>
-                            ))}   
+                            ))}
 
                         </ul>
+
+                        {/* Currency Selector */}
+                        <select
+                            value={currency}
+                            onChange={(event) => setCurrency(event.target.value)}
+                            disabled={isLoading}
+                            aria-label="Select currency"
+                            className="
+                                cursor-pointer
+                                rounded-lg
+                                border
+                                border-(--border)
+                                bg-(--surface)
+                                px-2
+                                py-2
+                                text-sm
+                                outline-none
+                                transition-colors
+                                hover:border-(--text-secondary)
+                                disabled:cursor-wait
+                                disabled:opacity-50
+                            "
+                        >
+                            <option value="USD">USD</option>
+                            <option value="UYU">UYU</option>
+                            <option value="EUR">EUR</option>
+                        </select>
 
                         <Link
                             to="/cart"
@@ -79,23 +110,23 @@ function Navbar() {
                             />
 
                             {totalItems > 0 && (
-                                <span 
+                                <span
                                     className="
-                                        absolute 
-                                        -top-2 
-                                        -right-3 
-                                        flex h-5 
-                                        min-w-5 
-                                        items-center 
-                                        justify-center 
-                                        rounded-full 
-                                        bg-(--text-primary) 
-                                        px-1 
-                                        text-xs 
-                                        font-medium 
-                                        text-white 
-                                        transition-all 
-                                        duration 300 
+                                        absolute
+                                        -top-2
+                                        -right-3
+                                        flex h-5
+                                        min-w-5
+                                        items-center
+                                        justify-center
+                                        rounded-full
+                                        bg-(--text-primary)
+                                        px-1
+                                        text-xs
+                                        font-medium
+                                        text-white
+                                        transition-all
+                                        duration-300
                                         animate-pulse
                                     "
                                 >
@@ -120,7 +151,8 @@ function Navbar() {
             </nav>
 
             {isOpen && (
-                <div className="
+                <div
+                    className="
                         border-t
                         border-(--border)
                         bg-(--surface)

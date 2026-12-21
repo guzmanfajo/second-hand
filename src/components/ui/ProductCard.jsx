@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useCurrency } from "../../context/CurrencyContext";
 
 function ProductCard({ product }) {
+    const { formatPrice } = useCurrency();
+
     const {
         id,
         name,
@@ -30,7 +33,7 @@ function ProductCard({ product }) {
                         hover:shadow-lg
                         lg:p-5
                     "
-            > 
+            >
                 <img
                     src={image}
                     alt={name}
@@ -47,10 +50,12 @@ function ProductCard({ product }) {
 
                 <div className="flex flex-1 flex-col pt-7">
                     <div>
-                        <h3 className="min-h-14 text-2xl md:min-h-16 md:text-3xl">{name}</h3>
+                        <h3 className="min-h-14 text-2xl md:min-h-16 md:text-3xl">
+                            {name}
+                        </h3>
 
                         <p className="mt-2 text-sm uppercase tracking-[0.2em] text-(--text-secondary)">
-                            {category}  · Size {size}
+                            {category} · Size {size}
                         </p>
                     </div>
 
@@ -67,7 +72,7 @@ function ProductCard({ product }) {
                             md:text-xl
                         "
                     >
-                        ${price.toFixed(2)}
+                        {formatPrice(price)}
                     </p>
                 </div>
             </article>
@@ -75,4 +80,4 @@ function ProductCard({ product }) {
     );
 }
 
-export default ProductCard; 
+export default ProductCard;
