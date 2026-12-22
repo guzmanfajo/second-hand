@@ -1,8 +1,10 @@
 import { Trash2 } from "lucide-react";
 import { useCart } from "../../hooks/useCart";
+import { useCurrency } from "../../context/CurrencyContext";
 
 function CartItem({ item }) {
     const { updateQuantity, removeFromCart } = useCart();
+    const { formatPrice } = useCurrency();
 
     return (
         <article 
@@ -55,7 +57,7 @@ function CartItem({ item }) {
                         </p>
 
                         <p className="mt-1 text-lg font-medium text-(--text-primary)">
-                            ${item.price.toFixed(2)}
+                            {formatPrice(item.price)}
                         </p>
                     </div>
                 </div>
@@ -125,7 +127,7 @@ function CartItem({ item }) {
                             </p>
 
                             <p className="text-xl font-semibold text-(--text-primary)">
-                                ${(item.price * item.quantity).toFixed(2)}
+                                {formatPrice(item.price * item.quantity)}
                             </p>
                         </div>
                     </div>

@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "../hooks/useCart";
+import { useCurrency } from "../context/CurrencyContext";
 import Container from "../components/ui/Container";
 import CartItem from "../components/ui/CartItem";
 
 function Cart() {
     const { cart, total } = useCart();
+    const { formatPrice } = useCurrency();
 
     return (
         <main className="bg-(--surface)">
@@ -88,7 +90,7 @@ function Cart() {
                                 </span>
 
                                 <span className="font-medium text-(--text-primary)">
-                                    ${total.toFixed(2)}
+                                    {formatPrice(total)}
                                 </span>
                             </div>
 
@@ -111,7 +113,7 @@ function Cart() {
                             </span>
 
                             <span className="text-(--text-primary)">
-                                ${total.toFixed(2)}
+                                {formatPrice(total)}
                             </span>
                         </div>
 
