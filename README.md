@@ -2,12 +2,17 @@
 
 Second-Hand is a modern and responsive web application for browsing and discovering second-hand clothing. The project focuses on delivering a clean user experience, intuitive navigation, and a visually appealing interface.
 
+The application includes a shopping cart and a global currency conversion system, allowing users to browse product prices in different currencies.
+
 ## 🚀 Features
 
 - Responsive design for desktop, tablet, and mobile.
-- Modern user interface.
-- Category-based navigation.
-- Product detail pages.
+- Modern and intuitive user interface.
+- Product browsing and category-based navigation.
+- Individual product detail pages.
+- Shopping cart with quantity management.
+- Dynamic price calculation and order summary.
+- Real-time currency conversion using the Frankfurter API.
 - Fast performance with Vite.
 - Client-side routing using React Router.
 
@@ -18,6 +23,7 @@ Second-Hand is a modern and responsive web application for browsing and discover
 - Vite
 - Tailwind CSS
 - React Router
+- Frankfurter API
 - HTML5
 - CSS3
 
